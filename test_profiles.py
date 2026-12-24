@@ -48,7 +48,7 @@ class Profiles(unittest.TestCase):
                     self.assertEqual(len(lines), len(set(lines)))
                     self.assertFalse(any("192.168.28.0/24" in r or "192.168.123.0/24" in r for r in lines))
                     private = lines.index("IP-CIDR,192.168.0.0/16,DIRECT,no-resolve")
-                    for subnet in (8, 18):
+                    for subnet in (8, 18, 38, 39):
                         self.assertLess(lines.index(f"IP-CIDR,192.168.{subnet}.0/24,PROXY,no-resolve"), private)
                     backcn = direction == "backcn"
                     self.assertEqual(lines[-1], "FINAL,DIRECT" if backcn else "FINAL,PROXY")

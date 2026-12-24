@@ -12,7 +12,10 @@ from datetime import date
 from pathlib import Path
 
 # ---- macros (edit here) -----------------------------------------------------
-INTERNAL_PROXY_CIDRS = ["192.168.8.0/24", "192.168.18.0/24"]
+INTERNAL_PROXY_CIDRS = [
+    "192.168.8.0/24", "192.168.18.0/24",
+    "192.168.38.0/24", "192.168.39.0/24",
+]
 INTERNAL_DNS = "192.168.8.2"
 
 # ---- rule data sources (meta-rules-dat, meta branch) -------------------------
@@ -159,7 +162,7 @@ def routing(data: dict[str, str], direction: str, size: str) -> list[str]:
     light = size == "light"
     backcn = direction == "backcn"
     blocks = [(
-        "LAN: home networks -> PROXY; other private networks -> DIRECT",
+        "LAN: home and campus networks -> PROXY; other private networks -> DIRECT",
         [*ip_rules(INTERNAL_PROXY_CIDRS, "PROXY"), *ip_rules(PRIVATE_CIDRS, "DIRECT")],
     )]
     if backcn:

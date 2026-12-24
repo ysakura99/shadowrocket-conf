@@ -8,14 +8,14 @@
 
 | 匹配项 | Light 轻量版 | Full 完整版 |
 |---|---|---|
-| 内网地址 | 家庭网段走代理，其他私网直连 | 家庭网段走代理，其他私网直连 |
+| 内网地址 | 家庭和校园网段走代理，其他私网直连 | 家庭和校园网段走代理，其他私网直连 |
 | 非中国区 AI 域名 | 250 条，直连 | 250 条，直连 |
 | GFW 列表中的域名 | 4,434 条，直连 | 4,434 条，直连 |
 | 11 家厂商的域名 | 3,786 条，直连 | 3,786 条，直连 |
 | 中国域名 | `geo-lite/geosite/cn.list`，6,855 条，走回国节点 | `geo/geosite/cn.list`，108,691 条，走回国节点 |
 | 中国 IPv4 | `GEOIP,CN,PROXY`，查 Shadowrocket 内置 GeoIP 库 | `geo/geoip/cn.list`，逐条匹配配置中的 4,111 个 IPv4 网段，命中走回国节点 |
 | 以上均未命中 | `FINAL,DIRECT`，直连 | `FINAL,DIRECT`，直连 |
-| **规则总数** | **15,333 条** | **121,279 条** |
+| **规则总数** | **15,335 条** | **121,281 条** |
 | 公共 DNS | [下载 backcn-light-public-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/backcn-light-public-dns.conf) | [下载 backcn-full-public-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/backcn-full-public-dns.conf) |
 | 家庭 DNS | [下载 backcn-light-home-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/backcn-light-home-dns.conf) | [下载 backcn-full-home-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/backcn-full-home-dns.conf) |
 
@@ -27,11 +27,11 @@
 
 | 匹配项 | Light 轻量版 | Full 完整版 |
 |---|---|---|
-| 内网地址 | 家庭网段走代理，其他私网直连 | 家庭网段走代理，其他私网直连 |
+| 内网地址 | 家庭和校园网段走代理，其他私网直连 | 家庭和校园网段走代理，其他私网直连 |
 | 中国域名 | `geo-lite/geosite/cn.list`，6,855 条，直连 | `geo/geosite/cn.list`，108,691 条，直连 |
 | 已知的中国 IPv4 | `GEOIP,CN,DIRECT,no-resolve`，查 Shadowrocket 内置 GeoIP 库 | `geo/geoip/cn.list`，4,111 条 `IP-CIDR` 规则均带 `no-resolve`，命中直连 |
 | 以上均未命中 | `FINAL,PROXY`，走代理 | `FINAL,PROXY`，走代理 |
-| **规则总数** | **6,863 条** | **112,809 条** |
+| **规则总数** | **6,865 条** | **112,811 条** |
 | 公共 DNS | [下载 breakwall-light-public-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/breakwall-light-public-dns.conf) | [下载 breakwall-full-public-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/breakwall-full-public-dns.conf) |
 | 家庭 DNS | [下载 breakwall-light-home-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/breakwall-light-home-dns.conf) | [下载 breakwall-full-home-dns](https://raw.githubusercontent.com/ysakura99/shadowrocket-conf/main/dist/breakwall-full-home-dns.conf) |
 
@@ -41,7 +41,7 @@
 
 ## 内网和 DNS
 
-- **内网**：`192.168.8.0/24` 和 `192.168.18.0/24` 走代理，其余 `192.168.0.0/16`、`10.0.0.0/8`、`172.16.0.0/12` 和 `127.0.0.0/8` 直连。所有配置均设置 `ipv6 = false`，不列出 IPv6 网段。
+- **内网**：家庭网段 `192.168.8.0/24`、`192.168.18.0/24` 和校园网段 `192.168.38.0/24`、`192.168.39.0/24` 走当前选中的代理节点。节点需要能访问目标网段。其余 `192.168.0.0/16` 地址以及 `10.0.0.0/8`、`172.16.0.0/12`、`127.0.0.0/8` 直连。所有配置均设置 `ipv6 = false`，不列出 IPv6 网段。
 - **公共 DNS**：出国时通过代理请求 Cloudflare 和 Google DoH，用阿里和腾讯 DoH 解析节点域名；回国时直连 Cloudflare 和 Google DoH。两种方向的直连域名都使用系统 DNS。
 - **家庭 DNS**：通过代理查询 `192.168.8.2`，失败时回退到系统 DNS。节点域名单独解析，避免先连代理才能解析代理地址。
 
